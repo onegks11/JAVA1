@@ -8,7 +8,6 @@ void main() throws IOException {
     double avg;
     int count = 0;
 
-    // 이름과 몸무게 입력
     for (int i = 0; i < 10; i++) {
         System.out.print((i + 1) + "번째 학생 이름: ");
         name[i] = input.next();
@@ -28,10 +27,8 @@ void main() throws IOException {
         sum += weight[i];
     }
 
-    // 평균 몸무게 계산
     avg = sum / 10;
 
-    // 평균 이상인 학생 수 계산
     for (int i = 0; i < 10; i++) {
         if (weight[i] >= avg) {
             count++;
