@@ -1,18 +1,18 @@
 void main() {
     Scanner input = new Scanner(System.in);
 
-    // 반별 {학번, 이름} 2차원 배열 (최대 10명)
+
     String[][] class1 = new String[10][2];
     String[][] class2 = new String[10][2];
-    String[][][] grade = {class1, class2}; // [반][학생][0:학번, 1:이름]
+    String[][][] grade = {class1, class2};
 
-    int[][][] score = new int[2][10][3];   // [반][학생][0:국어, 1:영어, 2:수학]
-    int[][][] result = new int[2][10][3];  // [반][학생][0:총점, 1:학급등수, 2:학년등수]
-    float[][] avg = new float[2][10];      // [반][학생] 평균
+    int[][][] score = new int[2][10][3];   // [0:국어, 1:영어, 2:수학]
+    int[][][] result = new int[2][10][3];  // [0:총점, 1:학급등수, 2:학년등수]
+    float[][] avg = new float[2][10];      // 평균
 
-    int[] count = new int[2]; // 각 반의 실제 입력된 학생 수
+    int[] count = new int[2]; // 학생 수
 
-    // 1. 반별 학생 정보 및 성적 입력
+    // 입력
     for (int i = 0; i < grade.length; i++) {
         System.out.print((i + 1) + "반 학생 수를 입력하세요 (최대 10명): ");
         count[i] = input.nextInt();
@@ -34,13 +34,12 @@ void main() {
             score[i][j][2] = input.nextInt();
             System.out.println();
 
-            // 총점 및 평균 계산
             result[i][j][0] = score[i][j][0] + score[i][j][1] + score[i][j][2];
             avg[i][j] = result[i][j][0] / 3.0f;
         }
     }
 
-    // 2. 학급 등수(result[i][j][1]) 및 학년 등수(result[i][j][2]) 계산
+    // 학급 등수 및 학년 등수계산
     for (int i = 0; i < grade.length; i++) {
         for (int j = 0; j < count[i]; j++) {
             int cRank = 1;
@@ -66,22 +65,19 @@ void main() {
         }
     }
 
-    // 3. 학급 등수(result[i][j][1]) 기준 오름차순 정렬 (모든 배열 인덱스 동기화)
+    // 학급 등수 기준 오름차순 정렬
     for (int i = 0; i < grade.length; i++) {
         for (int j = 0; j < count[i] - 1; j++) {
             for (int k = 0; k < count[i] - 1 - j; k++) {
                 if (result[i][k][1] > result[i][k + 1][1]) {
-                    // grade[i][k] 교환
                     String[] tempGrade = grade[i][k];
                     grade[i][k] = grade[i][k + 1];
                     grade[i][k + 1] = tempGrade;
 
-                    // score[i][k] 교환
                     int[] tempScore = score[i][k];
                     score[i][k] = score[i][k + 1];
                     score[i][k + 1] = tempScore;
 
-                    // result[i][k] 교환
                     int[] tempResult = result[i][k];
                     result[i][k] = result[i][k + 1];
                     result[i][k + 1] = tempResult;
@@ -95,11 +91,11 @@ void main() {
         }
     }
 
-    // 4. 결과 출력
+    //결과 출력
     for (int i = 0; i < grade.length; i++) {
         System.out.println((i + 1) + "반");
         System.out.println("******************************************************************");
-        System.out.println(" 학번    이름   국어    영어    수학    총점    평균   반석차 학년석차");
+        System.out.println(" 학번    이름   국어    영어    수학    총점    평균    반석차     학년석차");
         System.out.println("******************************************************************");
 
         float classAvgSum = 0;
