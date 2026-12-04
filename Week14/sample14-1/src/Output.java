@@ -3,7 +3,7 @@ public class Output {
     public static void display(String[][][] grade, int[][][] score, int[][][] result) {
         for(int i = 0; i<grade.length; i++){
             line('*', 40);
-            System.out.println("학번\t이름\t국어\t영어\t수학\t총합\t학급등수\t학년등수");
+            System.out.println("학번\t 이름\t 국어\t 영어\t 수학\t 총합\t학급등수\t학년등수");
             line('*', 40);
             for(int j = 0; j<grade[i].length; j++){
                 System.out.printf("%4s %3s %3d %3d %3d %3d %3d %3d\n",
